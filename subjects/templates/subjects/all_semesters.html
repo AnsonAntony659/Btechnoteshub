@@ -1,0 +1,34 @@
+
+
+{% extends "base.html" %}
+{% block title %}All Semesters | BtechNotesHub{% endblock %}
+
+{% block content %}
+
+<h1>All Semesters</h1>
+
+<p>Explore Semesters from all universities.</p>
+
+<div class="semester-list">
+
+    {% for semester in semesters %}
+
+        <div class="semester-card">
+
+            <h3>{{ semester.name }}</h3>
+
+            <p>University: {{ semester.university.name }}</p>
+
+
+
+        </div>
+
+    {% empty %}
+
+        <p>No semesters available.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+
+{% block title %}All Schemes | BtechNotesHub{% endblock %}
+
+{% block content %}
+
+<h1>All Schemes</h1>
+
+<p>Explore Schemes from all universities.</p>
+
+<div class="scheme-list">
+
+    {% for scheme in schemes %}
+
+        <div class="scheme-card">
+
+            <h3>{{ scheme.name }}</h3>
+
+           <p>Department: {{ scheme.department.name }}</p>
+           <p>Course: {{ scheme.department.course.name }}</p>
+
+
+
+        </div>
+
+    {% empty %}
+
+        <p>No courses available.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

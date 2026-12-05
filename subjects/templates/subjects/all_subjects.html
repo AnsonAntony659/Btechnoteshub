@@ -1,0 +1,34 @@
+
+{% extends "base.html" %}
+
+{% block title %}All Subjects | BtechNotesHub{% endblock %}
+
+{% block content %}
+
+<h1>All Subjects</h1>
+
+<p>Explore subjects from all universities.</p>
+
+<div class="subject-list">
+
+    {% for subject in subjects %}
+
+        <div class="subject-card">
+
+            <h3>{{ subject.name }}</h3>
+
+            <p>Semester: {{ subject.semester.number }}</p>
+
+            <p>Year: {{ subject.semester.year.number }}</p>
+
+        </div>
+
+    {% empty %}
+
+        <p>No subjects available.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

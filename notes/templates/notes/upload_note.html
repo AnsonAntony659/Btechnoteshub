@@ -1,0 +1,154 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <h2>Upload Your Study Notes</h2>
+
+    <p>Share your study materials with other students.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+        <div class="mb-3">
+
+    <label for="university" class="form-label">
+        Select University
+    </label>
+
+    <select id="university" class="form-select">
+
+        <option value="">Choose University</option>
+
+        {% for university in universities %}
+
+            <option value="{{ university.id }}">
+                {{ university.name }}
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+</div>
+<div class="mb-3">
+
+    <label for="course" class="form-label">
+        Select Course
+    </label>
+
+    <select id="course" class="form-select" disabled>
+
+        <option value="">Select University First</option>
+
+    </select>
+
+</div>
+<div class="mb-3">
+
+    <label for="department" class="form-label">
+        Select Department
+    </label>
+
+    <select id="department" class="form-select" disabled>
+
+        <option value="">Select Course First</option>
+
+    </select>
+
+</div>
+
+        <button type="submit" class="btn btn-primary">
+            Submit for Approval
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+    const universityDropdown = document.getElementById("university");
+    const courseDropdown = document.getElementById("course");
+    const departmentDropdown = document.getElementById("department");
+
+
+    // UNIVERSITY → COURSE
+
+    universityDropdown.addEventListener("change", function() {
+
+        const universityId = this.value;
+
+        courseDropdown.innerHTML = '<option value="">Choose Course</option>';
+        departmentDropdown.innerHTML = '<option value="">Select Course First</option>';
+
+        courseDropdown.disabled = true;
+        departmentDropdown.disabled = true;
+
+        if (!universityId) return;
+
+        fetch(`/courses/api/university/${universityId}/`)
+            .then(response => response.json())
+            .then(data => {
+
+                console.log("Courses received:", data);
+
+                data.forEach(course => {
+
+                    const option = document.createElement("option");
+
+                    option.value = course.id;
+                    option.textContent = course.name;
+
+                    courseDropdown.appendChild(option);
+
+                });
+
+                courseDropdown.disabled = false;
+
+            });
+
+    });
+
+
+    // COURSE → DEPARTMENT
+
+    courseDropdown.addEventListener("change", function() {
+
+        const courseId = this.value;
+
+        departmentDropdown.innerHTML = '<option value="">Choose Department</option>';
+        departmentDropdown.disabled = true;
+
+        if (!courseId) return;
+
+        fetch(`/subjects/api/course/${courseId}/`)
+            .then(response => response.json())
+            .then(data => {
+
+                console.log("Departments received:", data);
+
+                data.forEach(department => {
+
+                    const option = document.createElement("option");
+
+                    option.value = department.id;
+                    option.textContent = department.name;
+
+                    departmentDropdown.appendChild(option);
+
+                });
+
+                departmentDropdown.disabled = false;
+
+            });
+
+    });
+
+</script>
+
+{% endblock %}

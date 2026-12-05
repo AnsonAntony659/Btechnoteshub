@@ -1,86 +1,376 @@
-/* static/css/home.css */
 
-:root {
-    --focus: rgba(15, 118, 110, 0.25);
-}
+/* =================================
+   BTECHNOTESHUB - HOME PAGE
+================================= */
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --focus: rgba(45, 212, 191, 0.3);
-    }
-}
 
-/* Hero row */
-.row.align-items-center {
-    min-height: calc(100vh - 160px);
-    row-gap: 32px;
-    padding: 24px 0;
-}
+/* HOME CONTAINER */
 
-/* Heading */
-h1.display-4 {
-    margin-bottom: 16px;
-    font-size: clamp(2rem, 4.5vw, 3.25rem);
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.5px;
+.home-page {
+    width: 100%;
+    padding: 20px 0 45px;
     color: var(--text);
 }
 
-/* Intro text */
-p.lead {
-    max-width: 34ch;
-    margin-bottom: 28px;
-    font-size: 1.15rem;
-    color: var(--muted);
-}
 
-/* Main button (overrides Bootstrap's blue) */
-.btn-primary {
-    --bs-btn-bg: var(--accent);
-    --bs-btn-border-color: var(--accent);
-    --bs-btn-hover-bg: var(--accent-hover);
-    --bs-btn-hover-border-color: var(--accent-hover);
-    --bs-btn-active-bg: var(--accent-hover);
-    --bs-btn-active-border-color: var(--accent-hover);
-    --bs-btn-color: #ffffff;
-    --bs-btn-hover-color: #ffffff;
-    --bs-btn-active-color: #ffffff;
-    --bs-btn-focus-shadow-rgb: 15, 118, 110;
-    padding: 12px 28px;
-    font-weight: 600;
-    border-radius: 8px;
-}
+/* =================================
+   HERO SECTION
+================================= */
 
-@media (prefers-color-scheme: dark) {
-    .btn-primary {
-        --bs-btn-color: #06201d;
-        --bs-btn-hover-color: #06201d;
-        --bs-btn-active-color: #06201d;
-        --bs-btn-focus-shadow-rgb: 45, 212, 191;
-    }
-}
+.hero-section {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 35px;
 
-/* Image */
-.row.align-items-center img {
-    width: 100%;
+    padding: 55px 45px;
+    margin-bottom: 65px;
+
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    border-radius: 18px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
 }
 
-/* Stack the two columns on phones and tablets */
-@media (max-width: 767.98px) {
-    .row.align-items-center {
-        min-height: 0;
+.hero-tag {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero-content h1 {
+    color: var(--text);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    color: var(--accent);
+}
+
+.hero-content p {
+    max-width: 540px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+
+/* HERO BUTTON */
+
+.explore-btn {
+    display: inline-block;
+    padding: 13px 25px;
+
+    background: var(--accent);
+    color: #ffffff;
+
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: 0.25s ease;
+}
+
+.explore-btn:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+
+/* HERO VISUAL */
+
+.hero-visual {
+    text-align: center;
+    padding: 40px 20px;
+
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.book-icon {
+    font-size: 85px;
+    margin-bottom: 15px;
+}
+
+.hero-visual h3 {
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.hero-visual p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+
+/* =================================
+   SECTION HEADINGS
+================================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading span {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: var(--text);
+    font-size: 30px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+
+/* =================================
+   LEARNING CARDS
+================================= */
+
+.learning-section {
+    margin-bottom: 75px;
+}
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.learning-card {
+    position: relative;
+    min-width: 0;
+    min-height: 175px;
+
+    padding: 25px 20px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    transition: transform 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.learning-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.card-number {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.card-icon {
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.learning-card h3 {
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.learning-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+
+/* =================================
+   FEATURES SECTION
+================================= */
+
+.features-section {
+    margin-bottom: 75px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.feature-card {
+    padding: 28px 25px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+
+    transition: 0.25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.06);
+}
+
+.feature-icon {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+
+
+/* =================================
+   BOTTOM CALL TO ACTION
+================================= */
+
+.bottom-cta {
+    text-align: center;
+    padding: 45px 20px;
+
+    background: var(--nav-bg);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.bottom-cta h2 {
+    color: #ffffff;
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.bottom-cta p {
+    color: var(--nav-link);
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 992px) {
+
+    .learning-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .row.align-items-center > .col-6 {
-        flex: 0 0 100%;
-        width: 100%;
+    .hero-section {
+        padding: 40px 30px;
     }
 
-    p.lead {
-        max-width: none;
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+
+    .home-page {
+        padding-top: 10px;
     }
+
+    .hero-section {
+        grid-template-columns: 1fr;
+        padding: 30px 22px;
+        gap: 25px;
+        margin-bottom: 50px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 480px) {
+
+    .learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-card {
+        min-height: 145px;
+    }
+
+    .hero-visual {
+        padding: 30px 15px;
+    }
+
+    .book-icon {
+        font-size: 65px;
+    }
+
+    .bottom-cta h2 {
+        font-size: 23px;
+    }
+
 }

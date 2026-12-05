@@ -1,0 +1,58 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <h2>My Uploaded Notes</h2>
+
+    <p>Check the approval status of your uploaded notes.</p>
+
+    {% if notes %}
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Subject</th>
+                        <th>Status</th>
+                        <th>Uploaded Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for note in notes %}
+
+                    <tr>
+                        <td>{{ note.title }}</td>
+                        <td>{{ note.subject }}</td>
+                        <td>{{ note.status }}</td>
+                        <td>{{ note.uploaded_at|date:"d M Y" }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <p>You haven't uploaded any notes yet.</p>
+
+    {% endif %}
+
+    <a href="{% url 'upload_note' %}" class="btn btn-primary">
+        Upload New Note
+    </a>
+
+</div>
+
+{% endblock %}

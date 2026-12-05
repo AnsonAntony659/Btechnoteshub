@@ -1,0 +1,50 @@
+ 
+{% extends "base.html" %}
+
+{% block title %}{{ subject.name }} Notes | BtechNotesHub{% endblock %}
+
+{% block content %}
+
+<div class="note-page">
+
+    <h1>{{ subject.name }} - Notes</h1>
+
+    <p>Explore study materials available for this subject.</p>
+
+    <div class="note-list">
+
+        {% for note in notes %}
+
+            <div class="note-card">
+
+                <h3>{{ note.title }}</h3>
+
+                <p>Uploaded by: {{ note.uploaded_by.username }}</p>
+
+                <p>Uploaded on: {{ note.uploaded_at|date:"d M Y" }}</p>
+
+                <div class="note-actions">
+
+                    <a href="{% url 'view_note' note.id %}" target="_blank">
+                        View Note
+                    </a>
+
+                    <a href="{% url 'download_note' note.id %}">
+                        Download Note
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>No notes available for this subject.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

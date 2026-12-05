@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+
+{% block title %}All Departments | BtechNotesHub{% endblock %}
+
+{% block content %}
+
+<h1>All Departments</h1>
+
+<p>Explore departments from all courses.</p>
+
+{% for department in departments %}
+
+    <div class="department-card">
+
+        <h3>{{ department.name }}</h3>
+
+        <p>Course: {{ department.course.name }}</p>
+
+    </div>
+
+{% empty %}
+
+    <p>No departments available.</p>
+
+{% endfor %}
+
+{% endblock %}

@@ -10,4 +10,5 @@ urlpatterns = [
         views.year_detail,
         name='year_detail'
     ),
+    path("",views.all_year,name="all_year"),
 ]

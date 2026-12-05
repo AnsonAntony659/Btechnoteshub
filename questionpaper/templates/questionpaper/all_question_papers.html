@@ -1,0 +1,42 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Previous Year Question Papers</h2>
+
+    {% for paper in papers %}
+
+        <div class="card p-3 mb-3">
+
+            <h5>{{ paper.subject.name }}</h5>
+
+            <p>Exam Year: {{ paper.exam_year }}</p>
+
+            <p>Exam Type: {{ paper.exam_type }}</p>
+
+            <p>Uploaded By: {{ paper.uploaded_by }}</p>
+
+            <a href="{% url 'view_question_paper' paper.id %}"
+               target="_blank"
+               class="btn btn-primary">
+                View Paper
+            </a>
+            <a href="{% url 'download_question_paper' paper.id %}"
+                class="btn btn-outline-primary">
+                Download Paper
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No question papers available.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

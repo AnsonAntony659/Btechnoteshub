@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}All Years | BtechNotesHub{% endblock %}
+
+{% block content %}
+
+<h1>All Years</h1>
+
+<p>Explore academic years from all schemes.</p>
+
+<div class="year-list">
+
+    {% for year in years %}
+
+        <div class="year-card">
+
+            <h3>Year {{ year.number }}</h3>
+
+            <p>Scheme: {{ year.scheme.name }}</p>
+
+            <p>Department: {{ year.scheme.department.name }}</p>
+
+            <p>University: {{ year.scheme.department.course.university.name }}</p>
+
+            <a href="{% url 'year_detail' year.id %}">
+                View Semesters
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No years available.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

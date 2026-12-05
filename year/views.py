@@ -37,3 +37,18 @@ def year_detail(request, year_id):
             "semesters": semesters,
         },
     )
+
+
+
+    # _------------------------------------------home show ------------------------
+
+
+def all_year(request):
+    
+    year = Year.objects.select_related("scheme").all()
+
+    context = {
+        "Year" :year
+    }
+
+    return render(request,"year/all_year.html",context)

@@ -46,7 +46,8 @@ INSTALLED_APPS = [
     'notes',
     'questionpaper',
     'bookmarks',
-    'reviews',    
+    'reviews',
+   
 ]
 
 MIDDLEWARE = [

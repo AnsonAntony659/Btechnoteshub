@@ -1,39 +1,210 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}Home | BtechNotesHub{% endblock %}
+
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/home.css' %}">
 {% endblock %}
 
 {% block content %}
 
-<div class="row align-items-center">
+<div class="home-page">
 
-    <div class="col-6">
+    <!-- HERO SECTION -->
+    <section class="hero-section">
 
-        <h1 class="display-4">
-            Welcome to BtechNotesHub
-        </h1>
+        <div class="hero-content">
 
-        <p class="lead">
-            One platform for Notes, Question Papers,
-            Syllabus and Study Materials.
+            <span class="hero-tag">
+                YOUR STUDY COMPANION
+            </span>
+
+            <h1>
+                Welcome to <span>BtechNotesHub</span>
+            </h1>
+
+            <p>
+                Everything you need for your academic journey.
+                Explore notes, question papers, syllabuses
+                and study materials in one place.
+            </p>
+
+            <a href="{% url 'university_list' %}" class="explore-btn">
+                Explore Study Materials →
+            </a>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="book-icon">📚</div>
+
+            <h3>Learn. Prepare. Succeed.</h3>
+
+            <p>
+                Your academic resources, organized in one place.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- NAVIGATION JOURNEY -->
+    <section class="learning-section">
+
+        <div class="section-heading">
+
+            <span>EXPLORE OUR PLATFORM</span>
+
+            <h2>Everything Organized for You</h2>
+
+            <p>
+                Follow these steps to find your study materials.
+            </p>
+
+        </div>
+
+
+        <div class="learning-grid">
+
+            <div class="learning-card">
+                <span class="card-number">01</span>
+                <div class="card-icon">🏛️</div>
+                <a href="{% url 'university_list' %}" class="explore-btn">
+                <h3>University</h3>
+                </a>
+                <p>Choose your university.</p>
+            </div>
+
+            <div class="learning-card">
+                <span class="card-number">02</span>
+                <div class="card-icon">🎓</div>
+                 <a href="{% url 'all_courses' %}" class="explore-btn">
+                <h3>Course</h3>
+                </a>
+                <p>Explore available courses.</p>
+            </div>
+
+            <div class="learning-card">
+                <span class="card-number">03</span>
+                <div class="card-icon">🏢</div>
+                 <a href="{% url 'all_departments' %}" class="explore-btn">
+                <h3>Department</h3>
+                </a>
+                <p>Select your department.</p>
+            </div>
+
+            <div class="learning-card">
+                <span class="card-number">04</span>
+                <div class="card-icon">📋</div>
+                <a href="{% url 'all_schemes' %}" class="explore-btn">
+                <h3>Scheme</h3>
+                </a>
+                <p>Choose your academic scheme.</p>
+            </div>
+
+            <div class="learning-card">
+                <span class="card-number">05</span>
+                <div class="card-icon">📅</div>
+                <a href="{% url 'all_year' %}" class="explore-btn">
+                <h3>Year</h3>
+                </a>
+                <p>Select your academic year.</p>
+            </div>
+
+            <div class="learning-card">
+                <span class="card-number">06</span>
+                <div class="card-icon">📖</div>
+                <a href="{% url 'all_semesters' %}" class="explore-btn">
+                <h3>Semester</h3>
+                </a>
+                <p>Browse your semesters.</p>
+            </div>
+
+            <div class="learning-card">
+                <span class="card-number">07</span>
+                <div class="card-icon">📚</div> <a href="{% url 'all_subjects' %}" class="explore-btn">
+                <h3>Subject</h3>
+                </a>
+                <p>Find your required subject.</p>
+            </div>
+
+            <div class="learning-card">
+                <span class="card-number">08</span>
+                <div class="card-icon">📂</div>
+                 <a href="{% url 'all_note_list' %}" class="explore-btn">
+                <h3>Notes</h3>
+                </a>
+                <p>View and download notes.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section">
+
+        <div class="section-heading">
+
+            <span>WHAT YOU CAN FIND</span>
+
+            <h2>Study Smarter with BtechNotesHub</h2>
+
+            <p>
+                Useful resources to support your learning.
+            </p>
+
+        </div>
+
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                 <a href="{% url 'all_note_list' %}">
+                <h3>Study Notes</h3></a>
+                <p>Access useful subject-wise study notes.</p>
+            </div>
+
+            <div class="feature-card">
+         <div class="feature-icon">📄</div>
+         
+        <a href="{% url 'all_question_papers' %}">
+           <h3> Question Papers </h3> </a>
+      
+       
+         <p>Practice with previous question papers.</p>
+        </div>
+         </section>
+            {% comment %} <div class="feature-card">
+                <div class="feature-icon">📑</div>
+                <h3>Syllabus</h3>
+                <p>Explore your academic syllabus.</p>
+            </div>
+
+        </div> {% endcomment %}
+
+    {% comment %} </section> {% endcomment %}
+
+
+    <!-- BOTTOM CTA -->
+    <section class="bottom-cta">
+
+        <h2>Want To Add Your Own Resources...</h2>
+
+        <p>
+            Find Your resources you need for your next step.
         </p>
 
-        <a href="{% url 'university_list' %}" class="btn btn-primary btn-lg">
-            Explore Notes
+        <a href="{% url 'upload_note' %}" class="explore-btn">
+            Get Started →
         </a>
 
-    </div>
-
-    <div class="col-6">
-
-            <img src="https://picsum.photos/600/400"
-             class="img-fluid rounded"
-             alt="Study">
-             
-
-    </div>
+    </section>
 
 </div>
 

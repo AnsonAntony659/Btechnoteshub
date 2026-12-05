@@ -1,4 +1,10 @@
-/* static/css/base.css */
+
+/* =================================
+   BTECHNOTESHUB - BASE CSS
+================================= */
+
+
+/* COLOUR VARIABLES */
 
 :root {
     --bg: #eef2f5;
@@ -6,11 +12,16 @@
     --text: #1b2733;
     --muted: #5d6b79;
     --border: #cfd8e0;
+
     --accent: #0f766e;
     --accent-hover: #0b5c56;
+
     --nav-bg: #0f2a33;
     --nav-link: #c5d3db;
 }
+
+
+/* DARK MODE */
 
 @media (prefers-color-scheme: dark) {
     :root {
@@ -19,53 +30,81 @@
         --text: #e8eef3;
         --muted: #9aa8b5;
         --border: #34414d;
+
         --accent: #2dd4bf;
         --accent-hover: #5eead4;
+
         --nav-bg: #0b1217;
         --nav-link: #9aa8b5;
     }
 }
 
-/* Page */
+
+/* GLOBAL RESET */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     min-height: 100vh;
+    margin: 0;
+
     background: var(--bg);
     color: var(--text);
+
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     line-height: 1.5;
 }
 
+
+/* LINKS */
+
 a {
     color: var(--accent);
+    transition: color 0.2s ease;
 }
 
 a:hover {
     color: var(--accent-hover);
 }
 
-/* Navbar (overrides Bootstrap's bg-dark) */
+
+/* NAVBAR */
+
 .navbar.bg-dark {
     background-color: var(--nav-bg) !important;
+
     border-bottom: 3px solid var(--accent);
-    padding-top: 12px;
-    padding-bottom: 12px;
+
+    padding-top: 13px;
+    padding-bottom: 13px;
 }
 
 .navbar-brand {
+    font-size: 21px;
     font-weight: 700;
     letter-spacing: 0.2px;
-    color: #ffffff;
+    color: #ffffff !important;
 }
 
 .navbar-brand:hover {
-    color: #ffffff;
+    color: #ffffff !important;
+}
+
+.navbar-nav {
+    gap: 6px;
 }
 
 .navbar-nav .nav-link {
-    padding: 6px 14px;
+    padding: 7px 14px;
+
     color: var(--nav-link);
+
     border-radius: 8px;
-    transition: color 0.15s, background 0.15s;
+
+    transition: color 0.2s ease,
+                background 0.2s ease;
 }
 
 .navbar-nav .nav-link:hover,
@@ -79,9 +118,12 @@ a:hover {
     outline-offset: 2px;
 }
 
-/* Keep Register as the highlighted action */
+
+/* REGISTER BUTTON */
+
 .navbar-nav .nav-link[href*="register"] {
     margin-left: 6px;
+
     color: #ffffff;
     background: var(--accent);
 }
@@ -90,16 +132,65 @@ a:hover {
     background: var(--accent-hover);
 }
 
-@media (prefers-color-scheme: dark) {
-    .navbar-nav .nav-link[href*="register"],
-    .navbar-nav .nav-link[href*="register"]:hover {
-        color: #06201d;
-    }
-}
+
+/* MOBILE NAVBAR */
 
 @media (max-width: 991.98px) {
+
+    .navbar-nav {
+        align-items: flex-start;
+        padding-top: 12px;
+    }
+
     .navbar-nav .nav-link[href*="register"] {
         margin-left: 0;
         display: inline-block;
     }
+
+}
+
+
+/* MAIN CONTENT */
+
+.main-content {
+    padding-top: 25px;
+    padding-bottom: 45px;
+}
+
+
+/* HEADINGS */
+
+h1, h2, h3, h4, h5 {
+    color: var(--text);
+}
+
+
+/* FORMS */
+
+.form-control,
+.form-select {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+
+/* BUTTONS */
+
+.btn-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
 }
