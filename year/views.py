@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from .models import Year
 from subjects.models import Semester
 from scheme.models import Scheme
-
+from django.http import JsonResponse
 
 def year_list(request, scheme_id):
     scheme = get_object_or_404(Scheme, id=scheme_id)
@@ -52,3 +52,20 @@ def all_year(request):
     }
 
     return render(request,"year/all_year.html",context)
+
+def get_years(request,scheme_id):
+
+    years = Year.objects.filter(
+        scheme_id=scheme_id,
+        is_verified=True
+    )
+
+    year_data = [
+        {
+            "id": year.id,
+            "name": year.name
+        }
+        for year in years
+    ]
+
+    return JsonResponse(year_data, safe=False)

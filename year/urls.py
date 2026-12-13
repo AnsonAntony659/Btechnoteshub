@@ -11,4 +11,9 @@ urlpatterns = [
         name='year_detail'
     ),
     path("",views.all_year,name="all_year"),
+    path(
+        "api/scheme/<int:scheme_id>/",
+        views.get_years,
+        name="get_years"
+    ),
 ]

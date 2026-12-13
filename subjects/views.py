@@ -1,28 +1,10 @@
 from django.http import JsonResponse 
 from django.shortcuts import render, get_object_or_404
 from .models import Department,Semester,Subject
-from year . models import Year
+from year.models import Year
 from courses.models import Course
 
-# ----------------------------Department list view ---------------------------
-def department_list(request, course_id):
-    course = Course.objects.get(id=course_id)
-
-    departments = Department.objects.filter(
-        course=course
-    )
-
-    context = {
-        "course": course,
-        "departments": departments,
-    }
-
-    return render(
-        request,
-        "subjects/department_list.html",
-        context,
-    )  
- 
+  
 # ------------------------Semester LIST VIEW---------------------------
 
 def semester_list(request, year_id):
@@ -93,14 +75,59 @@ def all_semesters(request):
 
     return render(request,"subjects/all_semesters.html",context)
 
-def get_departments(request,course_id):
-    departments=Department.objects.filter(course_id=course_id)
+
+   # DEPARTMENT API
+
+def get_departments(request, course_id):
+
+    departments = Department.objects.filter(
+        course_id=course_id
+    )
 
     department_data = [
         {
-            "id" : department.id,
-            "name" : department.name,
+            "id": department.id,
+            "name": department.name,
         }
-        for department in departments 
-        ]
-    return JsonResponse(department_data,safe=False)
+        for department in departments
+    ]
+
+    return JsonResponse(department_data, safe=False)
+
+
+# SEMESTER API
+
+def get_semesters(request, year_id):
+
+    semesters = Semester.objects.filter(
+        year_id=year_id,
+        is_verified=True
+    )
+
+    semester_data = [
+        {
+            "id": semester.id,
+            "number": semester.number
+        }
+        for semester in semesters
+    ]
+
+    return JsonResponse(semester_data, safe=False)
+
+def get_subjects(request, semester_id):
+
+    subjects = Subject.objects.filter(
+        semester_id=semester_id,
+        is_verified=True
+    )
+
+    subject_data = [
+        {
+            "id": subject.id,
+            "code": subject.code,
+            "name": subject.name
+        }
+        for subject in subjects
+    ]
+
+    return JsonResponse(subject_data, safe=False)

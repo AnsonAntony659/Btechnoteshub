@@ -9,4 +9,5 @@ urlpatterns = [
     views.get_courses,
     name="get_courses"
 ),
-]
+
+] 

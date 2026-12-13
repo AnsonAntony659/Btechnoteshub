@@ -14,53 +14,89 @@
         {% csrf_token %}
 
         {{ form.as_p }}
+
+        <!-- UNIVERSITY -->
         <div class="mb-3">
+            <label for="university" class="form-label">
+                Select University
+            </label>
 
-    <label for="university" class="form-label">
-        Select University
-    </label>
+            <select id="university" class="form-select">
+                <option value="">Choose University</option>
 
-    <select id="university" class="form-select">
+                {% for university in universities %}
+                    <option value="{{ university.id }}">
+                        {{ university.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
 
-        <option value="">Choose University</option>
+        <!-- COURSE -->
+        <div class="mb-3">
+            <label for="course" class="form-label">
+                Select Course
+            </label>
 
-        {% for university in universities %}
+            <select id="course" class="form-select" disabled>
+                <option value="">Select University First</option>
+            </select>
+        </div>
 
-            <option value="{{ university.id }}">
-                {{ university.name }}
-            </option>
+        <!-- DEPARTMENT -->
+        <div class="mb-3">
+            <label for="department" class="form-label">
+                Select Department
+            </label>
 
-        {% endfor %}
+            <select id="department" class="form-select" disabled>
+                <option value="">Select Course First</option>
+            </select>
+        </div>
 
-    </select>
+        <!-- SCHEME -->
+        <div class="mb-3">
+            <label for="scheme" class="form-label">
+                Select Scheme
+            </label>
 
-</div>
-<div class="mb-3">
+            <select id="scheme" class="form-select" disabled>
+                <option value="">Select Department First</option>
+            </select>
+        </div>
 
-    <label for="course" class="form-label">
-        Select Course
-    </label>
+        <!-- YEAR -->
+        <div class="mb-3">
+            <label for="year" class="form-label">
+                Select Year
+            </label>
 
-    <select id="course" class="form-select" disabled>
+            <select id="year" class="form-select" disabled>
+                <option value="">Select Scheme First</option>
+            </select>
+        </div>
 
-        <option value="">Select University First</option>
+        <!-- SEMESTER -->
+        <div class="mb-3">
+            <label for="semester" class="form-label">
+                Select Semester
+            </label>
 
-    </select>
+            <select id="semester" class="form-select" disabled>
+                <option value="">Select Year First</option>
+            </select>
+        </div>
 
-</div>
-<div class="mb-3">
+        <!-- SUBJECT -->
+        <div class="mb-3">
+            <label for="subject" class="form-label">
+                Select Subject
+            </label>
 
-    <label for="department" class="form-label">
-        Select Department
-    </label>
-
-    <select id="department" class="form-select" disabled>
-
-        <option value="">Select Course First</option>
-
-    </select>
-
-</div>
+            <select id="subject" class="form-select" disabled>
+                <option value="">Select Semester First</option>
+            </select>
+        </div>
 
         <button type="submit" class="btn btn-primary">
             Submit for Approval
@@ -70,84 +106,301 @@
 
 </div>
 
+
 <script>
 
-    const universityDropdown = document.getElementById("university");
-    const courseDropdown = document.getElementById("course");
-    const departmentDropdown = document.getElementById("department");
+// GET ALL DROPDOWN ELEMENTS
+
+const universityDropdown = document.getElementById("university");
+const courseDropdown = document.getElementById("course");
+const departmentDropdown = document.getElementById("department");
+const schemeDropdown = document.getElementById("scheme");
+const yearDropdown = document.getElementById("year");
+const semesterDropdown = document.getElementById("semester");
+const subjectDropdown = document.getElementById("subject");
 
 
-    // UNIVERSITY → COURSE
+// UNIVERSITY → COURSE
 
-    universityDropdown.addEventListener("change", function() {
+universityDropdown.addEventListener("change", function() {
 
-        const universityId = this.value;
+    const universityId = this.value;
 
-        courseDropdown.innerHTML = '<option value="">Choose Course</option>';
-        departmentDropdown.innerHTML = '<option value="">Select Course First</option>';
+    courseDropdown.innerHTML =
+        '<option value="">Choose Course</option>';
 
-        courseDropdown.disabled = true;
-        departmentDropdown.disabled = true;
+    departmentDropdown.innerHTML =
+        '<option value="">Select Course First</option>';
 
-        if (!universityId) return;
+    schemeDropdown.innerHTML =
+        '<option value="">Select Department First</option>';
 
-        fetch(`/courses/api/university/${universityId}/`)
-            .then(response => response.json())
-            .then(data => {
+    yearDropdown.innerHTML =
+        '<option value="">Select Scheme First</option>';
 
-                console.log("Courses received:", data);
+    semesterDropdown.innerHTML =
+        '<option value="">Select Year First</option>';
 
-                data.forEach(course => {
+    subjectDropdown.innerHTML =
+        '<option value="">Select Semester First</option>';
 
-                    const option = document.createElement("option");
+    courseDropdown.disabled = true;
+    departmentDropdown.disabled = true;
+    schemeDropdown.disabled = true;
+    yearDropdown.disabled = true;
+    semesterDropdown.disabled = true;
+    subjectDropdown.disabled = true;
 
-                    option.value = course.id;
-                    option.textContent = course.name;
+    if (!universityId) return;
 
-                    courseDropdown.appendChild(option);
+    fetch(`/courses/api/university/${universityId}/`)
+        .then(response => response.json())
+        .then(data => {
 
-                });
+            console.log("Courses received:", data);
 
-                courseDropdown.disabled = false;
+            data.forEach(course => {
 
-            });
+                const option = document.createElement("option");
 
-    });
+                option.value = course.id;
+                option.textContent = course.name;
 
-
-    // COURSE → DEPARTMENT
-
-    courseDropdown.addEventListener("change", function() {
-
-        const courseId = this.value;
-
-        departmentDropdown.innerHTML = '<option value="">Choose Department</option>';
-        departmentDropdown.disabled = true;
-
-        if (!courseId) return;
-
-        fetch(`/subjects/api/course/${courseId}/`)
-            .then(response => response.json())
-            .then(data => {
-
-                console.log("Departments received:", data);
-
-                data.forEach(department => {
-
-                    const option = document.createElement("option");
-
-                    option.value = department.id;
-                    option.textContent = department.name;
-
-                    departmentDropdown.appendChild(option);
-
-                });
-
-                departmentDropdown.disabled = false;
+                courseDropdown.appendChild(option);
 
             });
 
-    });
+            courseDropdown.disabled = false;
+
+        });
+
+});
+
+
+// COURSE → DEPARTMENT
+
+courseDropdown.addEventListener("change", function() {
+
+    const courseId = this.value;
+
+    departmentDropdown.innerHTML =
+        '<option value="">Choose Department</option>';
+
+    schemeDropdown.innerHTML =
+        '<option value="">Select Department First</option>';
+
+    yearDropdown.innerHTML =
+        '<option value="">Select Scheme First</option>';
+
+    semesterDropdown.innerHTML =
+        '<option value="">Select Year First</option>';
+
+    subjectDropdown.innerHTML =
+        '<option value="">Select Semester First</option>';
+
+    departmentDropdown.disabled = true;
+    schemeDropdown.disabled = true;
+    yearDropdown.disabled = true;
+    semesterDropdown.disabled = true;
+    subjectDropdown.disabled = true;
+
+    if (!courseId) return;
+
+    fetch(`/subjects/api/course/${courseId}/`)
+        .then(response => response.json())
+        .then(data => {
+
+            console.log("Departments received:", data);
+
+            data.forEach(department => {
+
+                const option = document.createElement("option");
+
+                option.value = department.id;
+                option.textContent = department.name;
+
+                departmentDropdown.appendChild(option);
+
+            });
+
+            departmentDropdown.disabled = false;
+
+        });
+
+});
+
+
+// DEPARTMENT → SCHEME
+
+departmentDropdown.addEventListener("change", function() {
+
+    const departmentId = this.value;
+
+    schemeDropdown.innerHTML =
+        '<option value="">Choose Scheme</option>';
+
+    yearDropdown.innerHTML =
+        '<option value="">Select Scheme First</option>';
+
+    semesterDropdown.innerHTML =
+        '<option value="">Select Year First</option>';
+
+    subjectDropdown.innerHTML =
+        '<option value="">Select Semester First</option>';
+
+    schemeDropdown.disabled = true;
+    yearDropdown.disabled = true;
+    semesterDropdown.disabled = true;
+    subjectDropdown.disabled = true;
+
+    if (!departmentId) return;
+
+    fetch(`/schemes/api/department/${departmentId}/`)
+        .then(response => response.json())
+        .then(data => {
+
+            console.log("Schemes received:", data);
+
+            data.forEach(scheme => {
+
+                const option = document.createElement("option");
+
+                option.value = scheme.id;
+                option.textContent = scheme.name;
+
+                schemeDropdown.appendChild(option);
+
+            });
+
+            schemeDropdown.disabled = false;
+
+        });
+
+});
+
+
+// SCHEME → YEAR
+
+schemeDropdown.addEventListener("change", function() {
+
+    const schemeId = this.value;
+
+    yearDropdown.innerHTML =
+        '<option value="">Choose Year</option>';
+
+    semesterDropdown.innerHTML =
+        '<option value="">Select Year First</option>';
+
+    subjectDropdown.innerHTML =
+        '<option value="">Select Semester First</option>';
+
+    yearDropdown.disabled = true;
+    semesterDropdown.disabled = true;
+    subjectDropdown.disabled = true;
+
+    if (!schemeId) return;
+
+    fetch(`/years/api/scheme/${schemeId}/`)
+        .then(response => response.json())
+        .then(data => {
+
+            console.log("Years received:", data);
+
+            data.forEach(year => {
+
+                const option = document.createElement("option");
+
+                option.value = year.id;
+                option.textContent = `Year ${year.number}`;
+
+                yearDropdown.appendChild(option);
+
+            });
+
+            yearDropdown.disabled = false;
+
+        });
+
+});
+
+
+// YEAR → SEMESTER
+
+yearDropdown.addEventListener("change", function() {
+
+    const yearId = this.value;
+
+    semesterDropdown.innerHTML =
+        '<option value="">Choose Semester</option>';
+
+    subjectDropdown.innerHTML =
+        '<option value="">Select Semester First</option>';
+
+    semesterDropdown.disabled = true;
+    subjectDropdown.disabled = true;
+
+    if (!yearId) return;
+
+    fetch(`/subjects/api/year/${yearId}/`)
+        .then(response => response.json())
+        .then(data => {
+
+            console.log("Semesters received:", data);
+
+            data.forEach(semester => {
+
+                const option = document.createElement("option");
+
+                option.value = semester.id;
+                option.textContent = `Semester ${semester.number}`;
+
+                semesterDropdown.appendChild(option);
+
+            });
+
+            semesterDropdown.disabled = false;
+
+        });
+
+});
+
+
+// SEMESTER → SUBJECT
+
+semesterDropdown.addEventListener("change", function() {
+
+    const semesterId = this.value;
+
+    subjectDropdown.innerHTML =
+        '<option value="">Choose Subject</option>';
+
+    subjectDropdown.disabled = true;
+
+    if (!semesterId) return;
+
+    fetch(`/subjects/api/semester/${semesterId}/`)
+        .then(response => response.json())
+        .then(data => {
+
+            console.log("Subjects received:", data);
+
+            data.forEach(subject => {
+
+                const option = document.createElement("option");
+
+                option.value = subject.id;
+                option.textContent =
+                    subject.code + " - " + subject.name;
+
+                subjectDropdown.appendChild(option);
+
+            });
+
+            subjectDropdown.disabled = false;
+
+        });
+
+});
 
 </script>
 
