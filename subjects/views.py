@@ -44,15 +44,20 @@ def subject_list(request, semester_id):
 
 # ____________________________________HOME VIEWS ADDING_______________________________
 
-def all_departments(request):
-    departments = Department.objects.select_related("course").all()
+def all_departments(request, course_id=None):
+
+    if course_id:
+        departments = Department.objects.filter(
+            course_id=course_id
+        ).select_related("course")
+    else:
+        departments = Department.objects.select_related("course").all()
 
     context = {
-        "departments" :departments
-
+        "departments": departments
     }
-    return render(request,"subjects/all_departments.html",context)
 
+    return render(request, "subjects/all_departments.html", context)
 
 
 

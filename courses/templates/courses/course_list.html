@@ -12,7 +12,7 @@
 <ul>
     {% for course in courses %}
         <li>
-    <a href="{% url 'department_list' course.id %}">
+    <a href="{% url 'all_departments' course.id %}">
         {{ course.name }}
     </a>
 </li>

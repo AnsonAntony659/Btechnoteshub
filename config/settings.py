@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'questionpaper',
     'bookmarks',
     'reviews',
+    'dashboard',
    
 ]
 

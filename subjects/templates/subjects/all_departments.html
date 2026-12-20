@@ -1,28 +1,36 @@
 
 {% extends "base.html" %}
 
-{% block title %}All Departments | BtechNotesHub{% endblock %}
+{% block title %}All Departments | EduVault{% endblock %}
 
 {% block content %}
 
-<h1>All Departments</h1>
+<h1>Select Your Department</h1>
 
-<p>Explore departments from all courses.</p>
+<p>Choose a department to explore its academic schemes.</p>
 
-{% for department in departments %}
+<div class="department-grid">
 
-    <div class="department-card">
+    {% for department in departments %}
 
-        <h3>{{ department.name }}</h3>
+        <div class="department-card">
 
-        <p>Course: {{ department.course.name }}</p>
+            <h3>{{ department.name }}</h3>
 
-    </div>
+            <p>Course: {{ department.course.name }}</p>
 
-{% empty %}
+            <a href="{% url 'scheme_list' department.id %}">
+                Select Department →
+            </a>
 
-    <p>No departments available.</p>
+        </div>
 
-{% endfor %}
+    {% empty %}
+
+        <p>No departments available.</p>
+
+    {% endfor %}
+
+</div>
 
 {% endblock %}
